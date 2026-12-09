@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Prüfungsdialog Deutsch</title>
-<meta name="claude:search" content="A German practice dialogue between two speakers that you scroll through one line at a time, like a teleprompter, with the current line held in a soft highlighted band in the middle of the screen. Tap the current line to see its English translation, play it aloud at normal or slow speed, then open a word-by-word grammar breakdown. A language-learning reader and conversation drill for an A1 German speaking exam.">
+<meta name="claude:search" content="A German practice dialogue between two speakers that you scroll through one line at a time, like a teleprompter, with the current line held in a soft highlighted band in the middle of the screen. Tap the current line to see its English translation, play it aloud at normal or slow speed, switch between a harder and an easier version, edit the text yourself, and open a word-by-word grammar breakdown. A language-learning reader and conversation drill for an A1 German speaking exam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -45,8 +45,8 @@ body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Serif 4",Georgi
 .ln.open .en{display:block}
 .gb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--chip);color:var(--chipink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
 .gb:focus-visible,.x:focus-visible{outline:3px solid var(--f);outline-offset:2px}
-#gp{position:fixed;z-index:3;left:0;right:0;bottom:0;max-height:74vh;max-height:74svh;display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--rule);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgb(0 0 0 / .12);transform:translateY(105%);transition:transform .25s ease;font-family:Inter,system-ui,sans-serif}
-#gp.show{transform:none}
+#gp{position:fixed;z-index:3;left:0;right:0;bottom:0;max-height:74vh;max-height:74svh;display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--rule);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgb(0 0 0 / .12);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;font-family:Inter,system-ui,sans-serif}
+#gp.show{transform:none;visibility:visible;transition:transform .25s ease}
 .gh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--rule)}
 .gh p{flex:1;margin:0;font:600 18px/1.35 "Source Serif 4",Georgia,serif}
 .x{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:22px;background:transparent;color:var(--ink);font:400 26px/1 Inter,sans-serif;cursor:pointer}
@@ -58,11 +58,28 @@ body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Serif 4",Georgi
 .w span{grid-column:2;font-size:15px;line-height:1.45}
 @media(min-width:900px){#gp{left:auto;top:0;width:420px;max-height:none;border-top:0;border-left:1px solid var(--rule);border-radius:0;box-shadow:-8px 0 30px rgb(0 0 0 / .1);transform:translateX(105%)}#gp.show{transform:none}}
 @media(max-width:480px){.w{grid-template-columns:minmax(0,1fr)}.w span{grid-column:1}}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.ctl .gb{margin-top:0}
+.seg{display:inline-flex;padding:3px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.seg[hidden],.cb[hidden]{display:none}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:19px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--chipink)}
+.cb{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.seg button:focus-visible,.cb:focus-visible,#def button:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+.tag{font-weight:500;color:var(--mute)}
+.ln.edited .tr{opacity:.6}
+.ln.editing .de{outline:2px dashed var(--ink);outline-offset:6px;border-radius:4px;cursor:text}
+.de:focus{outline:2px dashed var(--ink);outline-offset:6px}
+#def{position:fixed;z-index:2;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:2px;padding:3px 3px 3px 12px;border-radius:22px;background:var(--panel);box-shadow:0 2px 12px rgb(0 0 0 / .12);font:500 13px Inter,system-ui,sans-serif}
+#def span{margin-right:6px;color:var(--mute)}
+#def button{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+#def button[aria-pressed=true]{background:var(--chip);color:var(--chipink)}
 @media(prefers-reduced-motion:reduce){#band,#gp,.ln{transition:none}}
 </style>
 </head>
 <body>
 <div id="band"></div>
+<div id="def" role="group" aria-label="Standardversion"><span>Standard</span><button type="button" data-d="h">Schwer</button><button type="button" data-d="e">Leicht</button></div>
 <main id="sc" tabindex="0" aria-label="Dialog"></main>
 <aside id="gp" aria-hidden="true">
 <div class="gh"><p id="gs"></p><button class="x" id="gx" aria-label="Schliessen">×</button></div>
@@ -114,31 +131,106 @@ const L=[
 ["F","Ja, kein Problem. Der Zug fährt um Viertel vor zehn ab. Also, bis Sonntag!","Yes, no problem. The train leaves at quarter to ten. So, see you on Sunday!",["kein Problem|no problem|kein = negative article (das Problem)","Der Zug|the train|nominative masculine","fährt … ab|leaves|abfahren is separable: fährt in position 2, ab at the end; a → ä","um Viertel vor zehn|at quarter to ten|9:45","Also|so, well|","bis Sonntag|see you on Sunday|bis + day = until"]],
 ["S","Bis Sonntag! Und nimm gute Schuhe mit, wir wandern auf den Pilatus. Tschüss!","See you on Sunday! And bring good shoes, we're hiking up the Pilatus. Bye!",["Bis Sonntag|see you on Sunday|","nimm … mit|bring, take along|imperative (du) of the separable verb mitnehmen: nimm in front, mit at the end","gute Schuhe|good shoes|der Schuh, plural die Schuhe; accusative plural without article: adjective ending -e","wir wandern|we're hiking|wandern, 1st pl.; present tense for the future","auf den Pilatus|up the Pilatus|auf + accusative (direction)","Tschüss|bye|informal goodbye"]]
 ];
+const E=[
+["Hallo Segev! Wie geht es dir?","Hi Segev! How are you?",["Hallo|hello|greeting","Wie|how|question word: the verb comes next","geht|goes|gehen, 3rd sg. present","es|it|impersonal subject","dir|(to) you|du in the dative: es geht + dative person"]],
+["Hallo Francesco! Gut, danke. Und dir?","Hi Francesco! Good, thanks. And you?",["Hallo|hello|greeting","Gut|good|adjective used as adverb","danke|thanks|from danken","Und dir?|and you?|dir = du in the dative (Wie geht es dir?)"]],
+["Auch gut. Aber ich bin müde. Ich bin um sechs Uhr aufgestanden.","Good too. But I'm tired. I got up at six o'clock.",["Auch gut|good too|","Aber|but|connector in position 0 (ADUSO)","ich bin|I am|sein, 1st sg. present","müde|tired|adjective after sein, no ending","Ich bin|I have|helping verb of the Perfekt, position 2","um sechs Uhr|at six o'clock|um + clock time","aufgestanden|got up|Partizip II of aufstehen (auf + ge + standen); Perfekt with sein (change of position)"]],
+["Oh, so früh! Wo wohnst du?","Oh, so early! Where do you live?",["so früh|so early|so = intensifier","Wo|where|question word for a location","wohnst|live|wohnen, 2nd sg.: ending -st","du|you|nominative, informal"]],
+["Ich wohne in Oerlikon, in einer WG. Meine Wohnung ist hell. Sie gefällt mir. Und wo wohnst du?","I live in Oerlikon, in a shared flat. My flat is bright. I like it. And where do you live?",["wohne|live|wohnen, 1st sg.: ending -e","in Oerlikon|in Oerlikon|place name, no article","in einer WG|in a shared flat|in + dative (location); einer = dative feminine (die WG)","Meine Wohnung|my flat|nominative feminine","ist hell|is bright|sein + adjective","Sie|it|pronoun for die Wohnung","gefällt mir|I like it|gefallen + dative: the flat pleases me","wo wohnst du|where do you live|question word + verb + subject"]],
+["Ich wohne allein in Wiedikon. Das ist ruhig, aber manchmal langweilig.","I live alone in Wiedikon. It's quiet, but sometimes boring.",["wohne|live|wohnen, 1st sg.","allein|alone|adverb","in Wiedikon|in Wiedikon|place name","Das ist ruhig|that is quiet|das = demonstrative pronoun","aber|but|connector in position 0","manchmal|sometimes|frequency adverb","langweilig|boring|adjective"]],
+["Ah, okay. Was machst du an der ETH?","Ah, okay. What do you do at ETH?",["Was|what|question word","machst|do|machen, 2nd sg.","du|you|","an der ETH|at ETH|an + dative (location); die ETH → der"]],
+null,
+["Ich mache auch ein Doktorat. Ich arbeite mit Sprache und Computern. Mein Thema ist das Lesen.","I'm doing a PhD too. I work with language and computers. My topic is reading.",["mache|do|machen, 1st sg.","auch|too|","ein Doktorat|a PhD|das Doktorat, accusative neuter","arbeite|work|arbeiten, 1st sg.","mit|with|+ dative","Computern|computers|dative plural: Computer + n","Mein Thema|my topic|das Thema, nominative neuter","das Lesen|reading|a verb used as a noun: neuter, capitalised"]],
+null,
+["Ja, sehr. Ich lerne jeden Tag etwas Neues. Aber ich sitze viel am Computer.","Yes, a lot. I learn something new every day. But I sit at the computer a lot.",["Ja, sehr|yes, very much|","lerne|learn|lernen, 1st sg.","jeden Tag|every day|accusative masculine (der Tag) for a time expression","etwas Neues|something new|adjective as noun after etwas: capital, ending -es","Aber|but|connector in position 0","sitze|sit|sitzen, 1st sg.","viel|a lot|","am Computer|at the computer|am = an dem, dative masculine"]],
+["Ich auch. Deshalb mache ich viel Sport.","Me too. That's why I do a lot of sport.",["Ich auch|me too|short agreement","Deshalb|that's why|connector in position 1: the verb follows right after it","mache ich|I do|inversion after deshalb","viel Sport|a lot of sport|der Sport, no article"]],
+["Ah, du machst gern Sport? Wie oft?","Oh, you like doing sport? How often?",["du machst|you do|machen, 2nd sg.; rising voice makes it a question","gern|gladly|gern + verb = to like doing something","Wie oft?|how often?|question about frequency"]],
+["Ich gehe dreimal pro Woche joggen. Am Wochenende spiele ich Fussball. Und du?","I go jogging three times a week. At the weekend I play football. And you?",["gehe … joggen|go jogging|gehen + infinitive at the end","dreimal pro Woche|three times a week|frequency","Am Wochenende|at the weekend|am + dative neuter (das Wochenende); position 1, so inversion","spiele ich|I play|spielen, 1st sg., verb in position 2","Fussball|football|der Fussball (Swiss spelling)"]],
+["Nicht so oft. Ich gehe einmal pro Woche ins Fitness. Ich lese lieber.","Not that often. I go to the gym once a week. I prefer reading.",["Nicht so oft|not that often|","gehe|go|gehen, 1st sg.","einmal pro Woche|once a week|frequency","ins Fitness|to the gym|ins = in das: in + accusative for a direction (Wohin?)","lese|read|lesen, 1st sg.","lieber|rather|comparative of gern: lieber + verb = prefer doing"]],
+["Was liest du gern?","What do you like to read?",["Was|what|question word, accusative","liest|read|lesen, 2nd sg.: e → ie","du|you|","gern|gladly|gern + verb = like to"]],
+["Ich lese gern Romane. Jetzt lese ich ein Buch von Italo Calvino.","I like reading novels. Right now I'm reading a book by Italo Calvino.",["lese gern|like reading|lesen, 1st sg. + gern","Romane|novels|der Roman, plural die Romane","Jetzt|now|position 1, so inversion","lese ich|I'm reading|present tense for something happening now","ein Buch|a book|das Buch, accusative neuter","von|by|von + dative"]],
+["Entschuldigung, kannst du das bitte wiederholen?","Sorry, can you repeat that, please?",["Entschuldigung|sorry|die Entschuldigung","kannst|can|können, 2nd sg.; yes/no question, so the verb comes first","das|that|accusative","bitte|please|","wiederholen|repeat|infinitive at the end (modal verb). Redemittel for asking again"]],
+["Italo Calvino. Er ist ein Autor aus Italien. Und du, liest du gern?","Italo Calvino. He's an author from Italy. And you, do you like reading?",["Er|he|nominative masculine","ein Autor|an author|der Autor, nominative masculine","aus Italien|from Italy|aus + dative for where someone comes from","liest du gern?|do you like reading?|yes/no question: verb first"]],
+["Nicht so viel. Ich höre lieber Podcasts. Gehst du oft aus? Kennst du ein gutes Restaurant?","Not that much. I prefer listening to podcasts. Do you often go out? Do you know a good restaurant?",["Nicht so viel|not that much|","höre lieber|prefer listening|hören, 1st sg. + lieber","Gehst … aus|go out|ausgehen is separable: aus goes to the end","oft|often|","Kennst|know|kennen, 2nd sg.: know a person, place or thing","ein gutes Restaurant|a good restaurant|accusative neuter: ein + adjective ending -es"]],
+["Ja, am Freitag treffe ich oft Freunde. Ich kenne eine gute Pizzeria. Die Pizza ist fast so gut wie in Italien!","Yes, on Friday I often meet friends. I know a good pizzeria. The pizza is almost as good as in Italy!",["am Freitag|on Friday|am + day; position 1, so inversion","treffe ich|I meet|treffen, 1st sg.","oft|often|","Freunde|friends|der Freund, plural die Freunde","kenne|know|kennen, 1st sg.","eine gute Pizzeria|a good pizzeria|accusative feminine: eine + adjective ending -e","fast so gut wie|almost as good as|so + adjective + wie compares two equal things","in Italien|in Italy|country without article"]],
+["Fast? Okay! Welche Sprachen sprichst du?","Almost? Okay! Which languages do you speak?",["Fast?|almost?|","Welche Sprachen|which languages|welche = question word, accusative plural; die Sprache → die Sprachen","sprichst|speak|sprechen, 2nd sg.: e → i","du|you|"]],
+null,
+["Ich spreche Englisch und meine Muttersprache. Ich lerne auch Deutsch. Deutsch ist schwierig!","I speak English and my native language. I'm also learning German. German is difficult!",["spreche|speak|sprechen, 1st sg.","Englisch|English|languages are neuter, capitalised, no article","meine Muttersprache|my mother tongue|die Muttersprache, accusative feminine","lerne|learn|lernen, 1st sg.","auch|also|","Deutsch ist schwierig|German is difficult|sein + adjective"]],
+["Ja, das stimmt! Die Artikel sind schwierig. Hast du schon viele Orte in der Schweiz gesehen?","Yes, that's true! The articles are difficult. Have you seen many places in Switzerland yet?",["das stimmt|that's true|Redemittel: agreement","Die Artikel|the articles|der Artikel, plural die Artikel","sind|are|sein, 3rd pl.","Hast|have|haben, 2nd sg.: helping verb of the Perfekt, first in a yes/no question","schon|already, yet|","viele Orte|many places|der Ort, plural die Orte","in der Schweiz|in Switzerland|in + dative feminine (die Schweiz)","gesehen|seen|Partizip II of sehen, at the end"]],
+["Nicht so viele. Ich war in Basel und Genf. Und du?","Not that many. I've been to Basel and Geneva. And you?",["Nicht so viele|not that many|","war|was|Präteritum of sein; for sein this is used instead of the Perfekt","in Basel und Genf|in Basel and Geneva|cities without article"]],
+["Ich war in Luzern und Bern. Im Sommer war ich in Graubünden. Das war sehr schön. Luzern gefällt mir sehr.","I've been to Lucerne and Bern. In the summer I was in Graubünden. It was very beautiful. I really like Lucerne.",["Ich war|I was|Präteritum of sein","Im Sommer|in the summer|im = in dem; position 1, so inversion","war ich|I was|verb in position 2","in Graubünden|in Graubünden|canton, no article","Das war sehr schön|that was very beautiful|","Luzern gefällt mir|I like Lucerne|gefallen + dative: Lucerne pleases me","sehr|very much|"]],
+["Ich finde Genf schöner. Kann man in Luzern gut wandern?","I find Geneva more beautiful. Can you hike well near Lucerne?",["Ich finde|I find, I think|finden, 1st sg.","schöner|more beautiful|comparative of schön (+ er)","Kann|can|können, 3rd sg.; yes/no question, verb first","man|one, you|general subject with a 3rd sg. verb","gut|well|","wandern|hike|infinitive at the end"]],
+["Ja, man kann dort gut wandern, zum Beispiel auf den Pilatus. Fahr nach Luzern!","Yes, you can hike well there, for example up the Pilatus. Go to Lucerne!",["man kann|one can|können, 3rd sg.","dort|there|","gut wandern|hike well|infinitive at the end (modal verb)","zum Beispiel|for example|zum = zu dem","auf den Pilatus|up the Pilatus|auf + accusative for a direction: der → den","Fahr|go|imperative (du) of fahren: no -st, no du","nach Luzern|to Lucerne|nach + city"]],
+["Gute Idee! Was machst du in den Sommerferien?","Good idea! What are you doing in the summer holidays?",["Gute Idee|good idea|die Idee; adjective without article ends in -e","Was machst du|what are you doing|present tense for plans","in den Sommerferien|in the summer holidays|die Ferien is always plural; in + dative plural → den"]],
+["Im August fahre ich nach Italien. Ich besuche meine Familie. Und du?","In August I'm going to Italy. I'm visiting my family. And you?",["Im August|in August|months take im; position 1, so inversion","fahre ich|I go|fahren, 1st sg.","nach Italien|to Italy|nach + country","besuche|visit|besuchen, 1st sg.; be- is an inseparable prefix","meine Familie|my family|accusative feminine"]],
+["Ich weiss es noch nicht. Vielleicht fahre ich nach Norwegen. Aber das ist teuer.","I don't know yet. Maybe I'll go to Norway. But that's expensive.",["Ich weiss|I know|wissen, 1st sg.: ich weiss (Swiss spelling ss)","es|it|accusative","noch nicht|not yet|","Vielleicht|maybe|position 1, so inversion","fahre ich|I go|present tense for the future","nach Norwegen|to Norway|nach + country","Aber|but|connector in position 0","teuer|expensive|"]],
+null,
+["Das stimmt.","That's true.",["Das stimmt|that's true|Redemittel: agreement; stimmen, 3rd sg."]],
+["Hast du am Samstag Zeit? Wir können nach Luzern fahren.","Are you free on Saturday? We can go to Lucerne.",["Hast du … Zeit|do you have time|Zeit haben = to be free; verb first in a yes/no question","am Samstag|on Saturday|am + day","Wir können|we can|können, 1st pl.","nach Luzern|to Lucerne|","fahren|go|infinitive at the end (modal verb)"]],
+["Am Samstag kann ich nicht. Ich muss arbeiten. Aber am Sonntag habe ich Zeit.","I can't on Saturday. I have to work. But on Sunday I'm free.",["Am Samstag|on Saturday|position 1, so inversion","kann ich nicht|I can't|können, 1st sg. + nicht","Ich muss arbeiten|I have to work|müssen, 1st sg. + infinitive at the end","Aber|but|","am Sonntag habe ich Zeit|on Sunday I have time|inversion after am Sonntag"]],
+["Super. Wann treffen wir uns?","Great. When shall we meet?",["Wann|when|question word for time","treffen|meet|treffen, 1st pl.","wir|we|","uns|each other|sich treffen is reflexive: wir → uns"]],
+null,
+["Das ist ein bisschen früh. Um halb zehn?","That's a bit early. At half past nine?",["Das ist|that is|","ein bisschen früh|a bit early|","Um halb zehn|at half past nine|halb zehn = 9:30 (half way to ten)"]],
+["Ja, okay. Bis Sonntag!","Yes, okay. See you on Sunday!",["Bis Sonntag|see you on Sunday|bis + day = until"]],
+["Bis Sonntag! Tschüss!","See you on Sunday! Bye!",["Bis Sonntag|see you on Sunday|","Tschüss|bye|informal goodbye"]]
+];
 const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="pruefungsdialog-v1";
+let st={def:"h",ch:{},ed:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={def:s.def==="e"?"e":"h",ch:s.ch||{},ed:s.ed||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const ver=i=>E[i]?(st.ch[i]||st.def):"h";
+const base=(i,v)=>v==="e"?E[i][0]:L[i][1];
+const trn=(i,v)=>v==="e"?E[i][1]:L[i][2];
+const wrd=(i,v)=>v==="e"?E[i][2]:L[i][3];
+const edk=(i,v)=>i+v;
+const txt=(i,v=ver(i))=>st.ed[edk(i,v)]??base(i,v);
+const isEd=(i,v=ver(i))=>st.ed[edk(i,v)]!=null;
 const sc=document.getElementById("sc"),band=document.getElementById("band"),gp=document.getElementById("gp"),gs=document.getElementById("gs"),gl=document.getElementById("gl");
-sc.innerHTML='<div class="pad"></div>'+L.map((l,i)=>`<div class="ln ${l[0]}" data-i="${i}"><div class="top"><div class="who">${N[l[0]]}</div><span class="pl"><button class="pb" type="button" data-i="${i}" data-r="1" aria-label="Abspielen"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg></button><button class="pb alt" type="button" data-i="${i}" data-r="0.75" aria-label="Langsam abspielen">0.75×</button></span></div><span class="de">${esc(l[1])}</span><div class="en"><div>${esc(l[2])}</div><button class="gb" type="button" data-i="${i}">Grammatik</button></div></div>`).join("")+'<div class="pad"></div>';
-const lines=[...sc.querySelectorAll(".ln")];
-const au=new Audio();au.preload="none";let pbtn=null;
 const PLAY='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>',STOP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3h8v8H3z"/></svg>';
-const resetBtn=()=>{if(pbtn){pbtn.innerHTML=pbtn.dataset.r==="1"?PLAY:"0.75×";pbtn=null}};
-au.addEventListener("ended",resetBtn);
-const play=b=>{const same=pbtn===b;au.pause();resetBtn();if(same)return;au.src="audio/"+String(+b.dataset.i+1).padStart(2,"0")+".mp3";au.playbackRate=+b.dataset.r;au.defaultPlaybackRate=+b.dataset.r;if("preservesPitch" in au)au.preservesPitch=true;pbtn=b;b.innerHTML=STOP;au.play().then(()=>{au.playbackRate=+b.dataset.r}).catch(resetBtn)};
-let cur=-1,tick=false;
+sc.innerHTML='<div class="pad"></div>'+L.map((l,i)=>`<div class="ln ${l[0]}" data-i="${i}"><div class="top"><div class="who">${N[l[0]]}<span class="tag"></span></div><span class="pl"><button class="pb" type="button" data-i="${i}" data-r="1" aria-label="Abspielen">${PLAY}</button><button class="pb alt" type="button" data-i="${i}" data-r="0.75" aria-label="Langsam abspielen">0.75×</button></span></div><span class="de" spellcheck="false" lang="de"></span><div class="en"><div class="tr"></div><div class="ctl"><button class="gb" type="button">Grammatik</button><span class="seg lv" role="group" aria-label="Version"><button type="button" data-v="h">Schwer</button><button type="button" data-v="e">Leicht</button></span><button class="cb eb" type="button">Bearbeiten</button><button class="cb rb" type="button">Original</button></div></div></div>`).join("")+'<div class="pad"></div>';
+const lines=[...sc.querySelectorAll(".ln")];
+const fill=i=>{const el=lines[i],v=ver(i),ed=isEd(i,v);el.querySelector(".de").textContent=txt(i,v);el.querySelector(".tr").textContent=trn(i,v);el.classList.toggle("edited",ed);el.querySelector(".tag").textContent=ed?" · bearbeitet":(E[i]&&st.ch[i]?(v==="e"?" · leicht":" · schwer"):"");const sg=el.querySelector(".lv");sg.hidden=!E[i];sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));el.querySelector(".rb").hidden=!ed};
+const fillAll=()=>lines.forEach((_,i)=>fill(i));
+const defBox=document.getElementById("def");
+const fillDef=()=>defBox.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.def));
+fillAll();fillDef();
+let cur=-1,tick=false,editing=-1;
 const sizeBand=()=>{if(cur>=0)band.style.height=lines[cur].offsetHeight+"px"};
 const ro=new ResizeObserver(sizeBand);
-const setCur=i=>{if(i===cur)return;au.pause();resetBtn();if(cur>=0){lines[cur].classList.remove("on","open");ro.unobserve(lines[cur])}cur=i;lines[i].classList.add("on");ro.observe(lines[i]);sizeBand()};
+const au=new Audio();au.preload="none";let pbtn=null;
+const resetBtn=()=>{if(pbtn){pbtn.innerHTML=pbtn.dataset.r==="1"?PLAY:"0.75×";pbtn=null}};
+const stopAll=()=>{au.pause();try{speechSynthesis.cancel()}catch(e){}resetBtn()};
+au.addEventListener("ended",resetBtn);
+const speak=(t,r)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";const vs=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));if(vs.length)u.voice=vs.find(x=>/de-DE/i.test(x.lang))||vs[0];u.rate=r<1?0.7:0.95;u.onend=resetBtn;u.onerror=resetBtn;speechSynthesis.speak(u)}catch(e){resetBtn()}};
+const play=b=>{const same=pbtn===b;stopAll();if(same)return;const i=+b.dataset.i,r=+b.dataset.r,v=ver(i);pbtn=b;b.innerHTML=STOP;if(isEd(i,v)){speak(txt(i,v),r);return}au.src="audio/"+(v==="e"?"e":"")+String(i+1).padStart(2,"0")+".mp3";au.playbackRate=r;au.defaultPlaybackRate=r;if("preservesPitch" in au)au.preservesPitch=true;au.play().then(()=>{au.playbackRate=r}).catch(resetBtn)};
+const endEdit=()=>{if(editing<0)return;const i=editing,el=lines[i],de=el.querySelector(".de"),v=ver(i),t=de.textContent.replace(/\s+/g," ").trim();editing=-1;de.removeAttribute("contenteditable");el.classList.remove("editing");el.querySelector(".eb").textContent="Bearbeiten";if(!t||t===base(i,v))delete st.ed[edk(i,v)];else st.ed[edk(i,v)]=t;save();fill(i)};
+const startEdit=i=>{endEdit();stopAll();const el=lines[i],de=el.querySelector(".de");editing=i;el.classList.add("editing");el.querySelector(".eb").textContent="Fertig";try{de.contentEditable="plaintext-only"}catch(e){}if(de.contentEditable!=="plaintext-only")de.contentEditable="true";de.focus();const r=document.createRange();r.selectNodeContents(de);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+const setCur=i=>{if(i===cur)return;if(editing>=0&&editing!==i)endEdit();stopAll();if(cur>=0){lines[cur].classList.remove("on","open");ro.unobserve(lines[cur])}cur=i;lines[i].classList.add("on");ro.observe(lines[i]);sizeBand()};
 const find=()=>{tick=false;const mid=sc.getBoundingClientRect().top+sc.clientHeight/2;let best=0,bd=1e9;lines.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});setCur(best)};
 sc.addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(find)}},{passive:true});
 const smooth=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+const center=()=>requestAnimationFrame(()=>{if(cur>=0)lines[cur].scrollIntoView({block:"center",behavior:smooth()})});
 const go=i=>{i=Math.max(0,Math.min(lines.length-1,i));lines[i].scrollIntoView({block:"center",behavior:smooth()})};
-const toggle=()=>{if(cur<0)return;lines[cur].classList.toggle("open");requestAnimationFrame(()=>lines[cur].scrollIntoView({block:"center",behavior:smooth()}))};
-const openG=i=>{const l=L[i];gs.textContent=l[1];gl.innerHTML=l[3].map(w=>{const[a,b,c]=w.split("|");return`<div class="w"><b>${esc(a)}</b><i>${esc(b||"")}</i>${c?`<span>${esc(c)}</span>`:""}</div>`}).join("");gl.scrollTop=0;gp.classList.add("show");gp.setAttribute("aria-hidden","false");document.getElementById("gx").focus({preventScroll:true})};
+const toggle=()=>{if(cur<0)return;lines[cur].classList.toggle("open");center()};
+const openG=i=>{const v=ver(i);gs.textContent=base(i,v);gl.innerHTML=wrd(i,v).map(w=>{const[a,b,c]=w.split("|");return`<div class="w"><b>${esc(a)}</b><i>${esc(b||"")}</i>${c?`<span>${esc(c)}</span>`:""}</div>`}).join("");gl.scrollTop=0;gp.classList.add("show");gp.setAttribute("aria-hidden","false");document.getElementById("gx").focus({preventScroll:true})};
 const closeG=()=>{gp.classList.remove("show");gp.setAttribute("aria-hidden","true");sc.focus({preventScroll:true})};
-sc.addEventListener("click",e=>{const p=e.target.closest(".pb");if(p){e.stopPropagation();play(p);return}const b=e.target.closest(".gb");if(b){e.stopPropagation();openG(+b.dataset.i);return}const ln=e.target.closest(".ln");if(!ln)return;const i=+ln.dataset.i;if(i===cur)toggle();else go(i)});
+sc.addEventListener("click",e=>{const ln=e.target.closest(".ln");if(!ln)return;const i=+ln.dataset.i;
+ const p=e.target.closest(".pb");if(p){play(p);return}
+ if(e.target.closest(".gb")){openG(i);return}
+ const lv=e.target.closest(".lv button");if(lv){endEdit();stopAll();const v=lv.dataset.v;if(v===st.def)delete st.ch[i];else st.ch[i]=v;save();fill(i);center();return}
+ if(e.target.closest(".eb")){if(editing===i)endEdit();else startEdit(i);center();return}
+ if(e.target.closest(".rb")){endEdit();delete st.ed[edk(i,ver(i))];save();fill(i);center();return}
+ if(editing===i||e.target.closest(".en"))return;
+ if(i===cur)toggle();else go(i)});
+sc.addEventListener("keydown",e=>{if(editing>=0&&e.target.closest&&e.target.closest(".de")&&e.key==="Enter"){e.preventDefault();endEdit();center()}});
+sc.addEventListener("focusout",e=>{if(editing>=0&&e.target.closest&&e.target.closest(".de")&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(".eb")))endEdit()});
+defBox.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;endEdit();st.def=b.dataset.d;for(const k in st.ch)if(st.ch[k]===st.def)delete st.ch[k];save();fillDef();fillAll();stopAll();center()});
 document.getElementById("gx").addEventListener("click",closeG);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&gp.classList.contains("show")){closeG();return}if(gp.classList.contains("show"))return;if(e.key==="ArrowDown"||e.key==="j"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowUp"||e.key==="k"){e.preventDefault();go(cur-1)}else if(e.key==="Enter"||e.key===" "){if(e.target.closest&&e.target.closest("button"))return;e.preventDefault();toggle()}else if(e.key==="g"&&cur>=0){openG(cur)}else if(e.key==="p"&&cur>=0){play(lines[cur].querySelector(".pb"))}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&gp.classList.contains("show")){closeG();return}if(gp.classList.contains("show")||editing>=0)return;const tg=e.target;if(tg&&tg.closest&&tg.closest("button,#def"))return;if(e.key==="ArrowDown"||e.key==="j"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowUp"||e.key==="k"){e.preventDefault();go(cur-1)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}else if(e.key==="g"&&cur>=0){openG(cur)}else if(e.key==="p"&&cur>=0){play(lines[cur].querySelector(".pb"))}});
 addEventListener("resize",()=>{sizeBand();if(cur>=0)lines[cur].scrollIntoView({block:"center"})});
 lines[0].scrollIntoView({block:"center"});find();sc.focus({preventScroll:true});
+
 }
 </script>
 </body>
